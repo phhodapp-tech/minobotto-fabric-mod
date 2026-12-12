@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "tech.phhodapp.minobotto.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"IntegratedServerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

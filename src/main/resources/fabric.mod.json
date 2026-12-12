@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "minobotto",
+	"version": "${version}",
+	"name": "MinoBotto Auto-Start",
+	"description": "Auto-starts MinoBotto (Bot Father & Kinderbots) when a LAN world opens, lifts the 8-player LAN cap, and adds /minobotto commands.",
+	"authors": [
+		"phhodapp-tech"
+	],
+	"contact": {
+		"homepage": "https://github.com/phhodapp-tech/minobotto-fabric-mod",
+		"sources": "https://github.com/phhodapp-tech/minobotto-fabric-mod"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"tech.phhodapp.minobotto.MinoBottoMod"
+		],
+		"client": [
+			"tech.phhodapp.minobotto.client.MinoBottoClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "minobotto.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
