@@ -38,3 +38,9 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# Local companion state and dependencies
+node_modules/
+minecraft/
+.env
+.env.*

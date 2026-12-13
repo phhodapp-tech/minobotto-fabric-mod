@@ -43,6 +43,25 @@ Wird beim ersten Start automatisch erzeugt:
 
 Tipp: Mit `"autoOpenLanOnWorldStart": true` öffnet sich die Welt direkt beim Laden automatisch auf Port `12345` und MinoBotto joint ohne einen einzigen Klick.
 
+## Bot-Verhalten und Installation der Bot-Skripte
+
+Die JAR startet den Bot; die eigentliche Spiellogik liegt in [`companion/`](companion/). Ein JAR-Update allein aktualisiert diese Skripte nicht. Zur [Auswertung der Spielrunde und den KI-Vorbildern](docs/spielverhalten.md).
+
+Mit Node 22+ und npm, aus dem Repository-Stamm, bei gestopptem Bot:
+
+```sh
+profile="$HOME/.hermes/profiles/minobotto"
+mkdir -p "$profile/scripts" "$profile/structures"
+cp companion/scripts/*.mjs companion/scripts/play.sh "$profile/scripts/"
+cp companion/structures/*.json "$profile/structures/"
+cp companion/package*.json "$profile/"
+(cd "$profile" && npm ci --ignore-scripts)
+```
+
+Ein vorhandener Symlink `scripts/node_modules` hat bei Node Vorrang vor den neu installierten Abhängigkeiten: für bestehende Installationen entweder das bewährte lokale Paketset beibehalten oder den Symlink **nach Prüfung** entfernen. Gespeicherte Bauprojekte, Gedächtnis, LAN-Port und Chatverläufe werden nicht aus Git installiert. Das lokale Modell `minobotto-fast` bleibt für Gespräche zuständig. Den nächsten Weltstart übernimmt weiterhin die Fabric-Mod.
+
+Tests im Checkout: `cd companion && npm ci --ignore-scripts && npm test`. Die ausführlichen Weltmodell- und Dialogtests (`npm run test:world-model`) benötigen zusätzlich Ollama mit `minobotto-fast` auf `127.0.0.1:11434`.
+
 ## Selber bauen
 
 Benötigt **JDK 25** zum Bauen (Gradle 9 / Fabric Loom 1.19; das gebaute Mod-JAR läuft auf **Java 21+**):
